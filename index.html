@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SISTEMA ESCOLAR</h1>
+            <p class="subtitle">Plataforma de gestión académica</p>
+        </header>
+
+        <tab-component id="tabsContainer"></tab-component>
+    </div>
+
+    <script src="tab-component.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabComponent = document.getElementById('tabsContainer');
+            
+            // Configurar event listeners
+            tabComponent.addEventListener('tab-click', (event) => {
+                console.log(`Tab clickeado: ${event.detail.tabId}`);
+            });
+            
+            tabComponent.addEventListener('panel-click', (event) => {
+                console.log(`Panel clickeado: ${event.detail.tabId}`);
+            });
+            
+            tabComponent.addEventListener('tab-change', (event) => {
+                console.log(`Tab cambiado a: ${event.detail.tabId} - ${event.detail.tabTitle}`);
+            });
+
+            // Configuración del sistema escolar
+            tabComponent
+                .add({ id: 'inicio', title: 'Inicio' })
+                .add({ id: 'estudiantes', title: 'Estudiantes' })
+                .add({ id: 'profesores', title: 'Profesores' })
+                .add({ id: 'calificaciones', title: 'Calificaciones' })
+                
+                // Contenido para Inicio
+                .addRow({
+                    tabId: "inicio",
+                    elements: [
+                        createInfoElement('Bienvenido al Sistema Escolar', 'Gestiona tu información académica desde esta plataforma.')
+                    ],
+                    style: { 'height': '140px', 'justify-content': 'left', 'align-items': 'center', 'background-color': '#e8f5e8', 'border-left': '4px solid #2e7d32' }
+                })
+                
+                // Contenido para Estudiantes
+                .addRow({
+                    tabId: "estudiantes",
+                    elements: [
+                        createInfoElement('Lista de Estudiantes', 'Prof.María González - 4to Grado')
+                    ],
+                    style: { 'height': '110px', 'justify-content': 'center', 'align-items': 'center', 'background-color': '#e3f2fd', 'border-left': '4px solid #1565c0' }
+                })
+                .addRow({
+                    tabId: "estudiantes",
+                    elements: [
+                        createInfoElement('', 'Carlos Rodríguez - 5to Grado'),
+                    ],
+                    style: { 'height': '50px', 'gap': '20px', 'justify-content': 'center', 'align-items': 'center', 'background-color': '#e3f2fd', 'border-left': '4px solid #1565c0' }
+                })
+                .addRow({
+                    tabId: "estudiantes",
+                    elements: [
+                        createInfoElement('', 'Luciano Perez - 5to Grado'),
+                    ],
+                    style: { 'height': '50px', 'gap': '20px', 'justify-content': 'center', 'align-items': 'center', 'background-color': '#e3f2fd', 'border-left': '4px solid #1565c0' }
+                })
+                
+                // Contenido para Profesores
+                .addRow({
+                    tabId: "profesores",
+                    elements: [
+                        createInfoElement('Cuerpo Docente', 'Prof. Laura Silva - Matemáticas')
+                    ],
+                    style: { 'height': '110px', 'justify-content': 'center', 'align-items': 'center', 'background-color': '#fce4ec', 'border-left': '4px solid #c2185b' }
+                })
+                .addRow({
+                    tabId: "profesores",
+                    elements: [
+                        createInfoElement('', 'Prof. Roberto Díaz - Ciencias'),
+                        createInfoElement('', 'Prof. Elena Morales - Lenguaje')
+                    ],
+                    style: { 'height': '60px', 'gap': '20px', 'justify-content': 'center', 'align-items': 'center', 'background-color': '#fce4ec', 'border-left': '4px solid #c2185b' }
+                })
+                
+                .addRow({
+                    tabId: "calificaciones",
+                    elements: [
+                        createInfoElement('Registro de Calificaciones', 'Ingresa las calificaciones de los estudiantes:')
+                    ],
+                    style: { 'height': '110px', 'justify-content': 'right', 'align-items': 'center', 'background-color': '#fff3e0', 'border-left': '4px solid #ef6c00' }
+                })
+                .addRow({
+                    tabId: "calificaciones",
+                    elements: [
+                        createInput('Ingrese nombre del estudiante'),
+                        createInput('Ingrese calificación')
+                    ],
+                    style: { 'height': '60px', 'gap': '10px', 'justify-content': 'center', 'align-items': 'center' }
+                });
+
+            // PRUEBAS DE LAS FUNCIONES 
+            //tabComponent.hide() 
+            //tabComponent.show() 
+            //tabComponent.delete('profesores') 
+            tabComponent.disableTab('calificaciones') 
+            //tabComponent.enableTab('calificaciones') 
+
+
+            // Funciones auxiliares para crear elementos
+            function createInfoElement(title, text) {
+                const div = document.createElement('div');
+                if (title) {
+                    const h3 = document.createElement('h3');
+                    h3.textContent = title;
+                    div.appendChild(h3);
+                }
+                if (text) {
+                    const p = document.createElement('p');
+                    p.textContent = text;
+                    div.appendChild(p);
+                }
+                return div;
+            }
+
+            function createInput(placeholder) {
+                const input = document.createElement('input');
+                input.placeholder = placeholder;
+                input.style.padding = '8px 12px';
+                input.style.border = '1px solid #ddd';
+                input.style.borderRadius = '4px';
+                return input;
+            }
+        });
+    </script>
+</body>
+</html>

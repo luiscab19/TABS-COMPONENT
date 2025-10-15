@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #091585c3 0%, #05949c9a 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Estilos para el Web Component tab-component */
+tab-component {
+    display: block;
+    position: relative;
+}
+
+.tabs-header {
+    display: flex;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e1e5e9;
+    position: relative;
+}
+
+.tab {
+    padding: 15px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: none;
+    font-size: 1rem;
+    color: #495057;
+    position: relative;
+    flex: 1;
+    text-align: center;
+    min-width: 120px;
+    transform: translateY(0);
+}
+
+.tab:hover:not(.disabled) {
+    background-color: #e9ecef;
+    transform: translateY(-1px);
+}
+
+.tab.active {
+    color: #2575fc;
+    font-weight: 600;
+}
+
+.tab.disabled {
+    color: #adb5bd !important;
+    cursor: not-allowed !important;
+    background-color: #f8f9fa !important;
+}
+
+.tab.disabled:hover {
+    background-color: #f8f9fa !important;
+    transform: translateY(0) !important;
+}
+
+/* ESTILOS MEJORADOS PARA EL INDICADOR */
+.tab-indicator {
+    position: absolute;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #091585c3 0%, #05949c9a 100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 4px 4px 0 0;
+    transform-origin: center;
+    z-index: 10;
+}
+
+.tabs-content {
+    padding: 30px;
+    min-height: 300px;
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+    animation: slideIn 0.4s ease;
+}
+
+.tab-panel h2 {
+    margin-bottom: 20px;
+    color: #2575fc;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.tab-panel h3 {
+    margin-bottom: 10px;
+    color: #495057;
+    font-size: 1.3rem;
+}
+
+.tab-panel p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.row {
+    background-color: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #2575fc;
+}
+
+.row h3 {
+    margin-bottom: 10px;
+    color: #495057;
+    font-size: 1.3rem;
+}
+
+.row p {
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+.row input,
+.row textarea,
+.row button {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+}
+
+.row input:focus,
+.row textarea:focus {
+    outline: none;
+    border-color: #2575fc;
+    box-shadow: 0 0 0 2px rgba(37, 117, 252, 0.2);
+}
+
+.row button {
+    background-color: #2575fc;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.row button:hover {
+    background-color: #1a68e8;
+}
+
+.row input {
+    height: 40px;
+    min-width: 120px;
+}
+
+.row textarea {
+    min-height: 40px;
+    resize: vertical;
+    min-width: 150px;
+}
+
+.row[style*="display: flex"] {
+    gap: 10px;
+    align-items: center;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tabs-header {
+        flex-direction: column;
+    }
+    
+    .tab {
+        min-width: auto;
+    }
+    
+    .row[style*="display: flex"] {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .row input,
+    .row textarea,
+    .row button {
+        width: 100%;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .tab-panel h3 {
+        font-size: 1.1rem;
+    }
+    
+    .tab-panel p {
+        font-size: 0.9rem;
+    }
+}
